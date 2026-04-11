@@ -1,0 +1,29 @@
+{
+  "name": "solar-platform",
+  "version": "1.0.0",
+  "description": "Complete Solar Design & Analytics Platform",
+  "main": "index.js",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "web",
+    "app"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --prefix",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:web": "cd web && npm run dev",
+    "dev:mobile": "cd app && npm start",
+    "install-all": "npm install && npm install --workspaces",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "keywords": [
+    "solar",
+    "3d",
+    "design",
+    "analytics"
+  ],
+  "author": "",
+  "license": "MIT"
+}

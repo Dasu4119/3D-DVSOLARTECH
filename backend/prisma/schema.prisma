@@ -1,0 +1,110 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  password  String
+  name      String
+  role      String     @default("user")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  
+  projects  Project[]
+  reports   Report[]
+  calculations Calculation[]
+}
+
+model Project {
+  id        String     @id @default(cuid())
+  title     String
+  description String?
+  location  String
+  latitude  Float
+  longitude Float
+  arrayType String     @default("residential")
+  status    String     @default("draft")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  designs   Design[]
+  calculations Calculation[]
+  reports   Report[]
+  components ProjectComponent[]
+}
+
+model Design {
+  id        String     @id @default(cuid())
+  name      String
+  data3d    Json
+  config    Json
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  
+  projectId String
+  project   Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  
+  calculations Calculation[]
+}
+
+model Calculation {
+  id        String     @id @default(cuid())
+  type      String
+  result    Float
+  data      Json
+  createdAt DateTime   @default(now())
+  
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  projectId String
+  project   Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  
+  designId  String?
+  design    Design?    @relation(fields: [designId], references: [id], onDelete: SetNull)
+}
+
+model Report {
+  id        String     @id @default(cuid())
+  title     String
+  content   String
+  pdfUrl    String?
+  createdAt DateTime   @default(now())
+  
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  projectId String
+  project   Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ProjectComponent {
+  id        String     @id @default(cuid())
+  type      String
+  quantity  Int
+  specs     Json
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  
+  projectId String
+  project   Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model AIAnalysis {
+  id        String     @id @default(cuid())
+  input     String
+  output    String
+  createdAt DateTime   @default(now())
+}
