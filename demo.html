@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☀️ Solar Platform - Live Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76, 175, 80, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid #4caf50;
+        }
+
+        .status .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #4caf50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            margin-top: 0.5rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .project-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .project-title {
+            font-size: 22px;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .project-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 1rem;
+        }
+
+        .project-info {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 14px;
+        }
+
+        .info-label {
+            color: #999;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .status-draft {
+            background: #ffe0b2;
+            color: #e65100;
+        }
+
+        .api-test {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .api-test h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 20px;
+        }
+
+        .api-response {
+            background: #1e1e1e;
+            color: #4caf50;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .error {
+            color: #ff6b6b;
+            background: rgba(255,107,107,0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .feature h4 {
+            margin-bottom: 0.5rem;
+            font-size: 18px;
+        }
+
+        .feature p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>☀️ Solar Platform</h1>
+            <div class="status">
+                <span class="dot"></span>
+                <span>Backend LIVE</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Welcome to the Live Solar Platform Demo! 🚀</h2>
+            <p>A fully functional solar design and analytics platform with real-time API integration.</p>
+            
+            <div class="stats" id="statsContainer">
+                <div class="stat-card">
+                    <div class="stat-number" id="projectCount">-</div>
+                    <div class="stat-label">Active Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">API Online</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Available</div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="testAuth()">Test Login</button>
+                <button class="btn btn-secondary" onclick="testAI()">Test AI Analysis</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">📁 Live Solar Projects</h2>
+        <div class="projects-grid" id="projectsContainer">
+            <div class="loading">Loading projects...</div>
+        </div>
+
+        <div class="api-test">
+            <h3>🔌 API Response Monitor</h3>
+            <button class="btn btn-primary" onclick="loadProjects()">Refresh Data</button>
+            <div class="api-response" id="apiResponse">Waiting for API call...</div>
+        </div>
+
+        <h2 class="section-title">✨ Platform Features</h2>
+        <div class="feature-grid">
+            <div class="feature">
+                <h4>🎨 3D Designer</h4>
+                <p>Interactive visualization of solar arrays</p>
+            </div>
+            <div class="feature">
+                <h4>📊 Analytics</h4>
+                <p>Real-time performance metrics and ROI</p>
+            </div>
+            <div class="feature">
+                <h4>🤖 AI Assistant</h4>
+                <p>Smart optimization suggestions</p>
+            </div>
+            <div class="feature">
+                <h4>📄 Reports</h4>
+                <p>PDF generation and export</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>✅ Backend API: <strong>http://localhost:3000</strong></p>
+        <p>🔐 Demo User: demo@solar.com | Token: Generated on login</p>
+        <p>&copy; 2026 Solar Platform. Fully Functional Demo.</p>
+    </footer>
+
+    <script>
+        const API_URL = 'http://localhost:3000';
+
+        // Load projects on page load
+        window.addEventListener('DOMContentLoaded', loadProjects);
+
+        async function loadProjects() {
+            try {
+                const response = await fetch(`${API_URL}/api/v1/projects`);
+                const projects = await response.json();
+
+                // Update count
+                document.getElementById('projectCount').textContent = projects.length;
+
+                // Display response
+                document.getElementById('apiResponse').textContent = 
+                    'GET /api/v1/projects\n\n' +
+                    JSON.stringify(projects, null, 2);
+
+                // Render projects
+                const container = document.getElementById('projectsContainer');
+                container.innerHTML = '';
+
+                if (projects.length === 0) {
+                    container.innerHTML = '<div class="loading">No projects found</div>';
+                    return;
+                }
+
+                projects.forEach(project => {
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+                    card.innerHTML = `
+                        <div class="project-title">${project.title}</div>
+                        <div class="project-desc">${project.description || 'No description'}</div>
+                        
+                        <div class="project-info">
+                            <div class="info-row">
+                                <span class="info-label">📍 Location</span>
+                                <span class="info-value">${project.location}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">📐 Type</span>
+                                <span class="info-value">${project.arrayType}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">🗺 Coordinates</span>
+                                <span class="info-value">${project.latitude.toFixed(4)}, ${project.longitude.toFixed(4)}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Status</span>
+                                <span class="status-badge status-${project.status}">${project.status}</span>
+                            </div>
+                        </div>
+
+                        ${project.designs && project.designs.length > 0 ? `
+                            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee;">
+                                <strong style="color: #667eea;">Designs (${project.designs.length})</strong>
+                                ${project.designs.map(d => `
+                                    <div style="font-size: 12px; color: #666; margin-top: 0.5rem;">
+                                        • ${d.name}: ${d.panelCount} panels, ${d.tiltAngle}°, ${d.estimatedProduction}kWh/yr
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                document.getElementById('apiResponse').textContent = 
+                    'Error: ' + error.message + '\nMake sure the backend is running on http://localhost:3000';
+                document.getElementById('projectsContainer').innerHTML = 
+                    `<div class="error">❌ Failed to load projects. Ensure backend is running.</div>`;
+            }
+        }
+
+        async function testAuth() {
+            try {
+                const response = await fetch(`${API_URL}/api/v1/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: 'demo@solar.com', password: 'demo123' })
+                });
+                const data = await response.json();
+
+                document.getElementById('apiResponse').textContent = 
+                    'POST /api/v1/auth/login\n\n' +
+                    JSON.stringify(data, null, 2);
+
+                alert('✅ Login successful!\nToken: ' + data.token.substring(0, 50) + '...');
+            } catch (error) {
+                document.getElementById('apiResponse').textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function testAI() {
+            try {
+                const response = await fetch(`${API_URL}/api/v1/ai/analyze`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: 'What solar optimizations do you recommend?' })
+                });
+                const data = await response.json();
+
+                document.getElementById('apiResponse').textContent = 
+                    'POST /api/v1/ai/analyze\n\n' +
+                    JSON.stringify(data, null, 2);
+
+                alert('🤖 AI Response:\n' + data.analysis);
+            } catch (error) {
+                document.getElementById('apiResponse').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
